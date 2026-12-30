@@ -20,6 +20,10 @@ module "vpc" {
   }
 }
 
+module "ecr" {
+  source = "../../modules/ecr"
+}
+
 module "eks" {
   source = "../../modules/eks"
 
@@ -28,4 +32,21 @@ module "eks" {
   private_subnet_ids = module.vpc.private_subnets
 
   environment = local.environment
+}
+
+module "iam" {
+  source = "../../modules/iam"
+
+  github_repository = var.github_repository
+
+  catalog_secret_arn = module.secrets_manager.catalog_secret_arn
+
+  order_secret_arn   = module.secrets_manager.order_secret_arn
+}
+
+module "secrets_manager" {
+  source = "../../modules/secrets-manager"
+
+  catalog_db_url = var.catalog_db_url
+  order_db_url   = var.order_db_url
 }
