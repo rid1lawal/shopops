@@ -17,3 +17,15 @@ output "cluster_name" {
 output "cluster_endpoint" {
   value = module.eks.cluster_endpoint
 }
+
+output "catalog_secret_arn" {
+  value = module.secrets_manager.catalog_secret_arn
+}
+
+output "order_secret_arn" {
+  value = module.secrets_manager.order_secret_arn
+}
+
+output "github_actions_ecr_role_arn" {
+  value = module.iam.github_actions_ecr_role_arn
+}

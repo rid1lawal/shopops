@@ -14,9 +14,7 @@ resource "aws_iam_policy" "shopops_secrets" {
           "secretsmanager:DescribeSecret"
         ]
 
-        Resource = [data.terraform_remote_state.secrets_manager.outputs.catalog_secret_arn,
-          data.terraform_remote_state.secrets_manager.outputs.order_secret_arn,
-        ]
+        Resource = [var.catalog_secret_arn, var.order_secret_arn]
       }
     ]
   })
